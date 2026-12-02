@@ -1,0 +1,32 @@
+# Counter by Axis Lab
+
+> Free, 100% ad-free tally counter and habit tracker for iOS and Android with interactive home screen widgets, volume-button pocket counting, real-time shared counters, and timestamped tap history.
+
+- Website: https://counter-app.eu/
+- Developer: Axis Lab
+- Support Email: drodriguez.apps@gmail.com
+- Google Play (Android): https://play.google.com/store/apps/details?id=com.axislabs.counter
+- App Store (iOS): https://apps.apple.com/app/id6819355505
+- English Video: https://www.youtube.com/watch?v=RvqCQKURz6o
+- Spanish Video: https://www.youtube.com/watch?v=3-H1Y6SVTg4
+- Buy Me a Coffee: https://buymeacoffee.com/drodriguezz
+
+## Key Features
+- 100% free, no ads, no subscriptions, no account required to start counting.
+- Interactive home screen widgets on iOS and Android (+ / - directly from home screen).
+- Volume-button pocket mode for eyes-free counting with optional click sound or mute.
+- Custom step sizes, starting values, negative limits, goals, goal counters, and folders.
+- Live shared counters for up to 5 members via an 8-character code or deep link.
+- Timestamped audit log and tap history for every counter.
+
+## Pages
+- English Home: https://counter-app.eu/
+- English Features: https://counter-app.eu/features/
+- English FAQ: https://counter-app.eu/faq/
+- English Privacy Policy: https://counter-app.eu/privacy-policy/
+- English Terms of Service: https://counter-app.eu/terms-of-service/
+- Spanish (es-ES) Home: https://counter-app.eu/es/
+- Spanish (es-ES) Features: https://counter-app.eu/es/funciones/
+- Spanish (es-ES) FAQ: https://counter-app.eu/es/preguntas-frecuentes/
+- Spanish (es-ES) Privacy Policy: https://counter-app.eu/es/politica-de-privacidad/
+- Spanish (es-ES) Terms of Service: https://counter-app.eu/es/terminos-de-uso/
