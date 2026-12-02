@@ -15,4 +15,52 @@
     <xhtml:link rel="alternate" hreflang="es-ES" href="https://counter-app.eu/es/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://counter-app.eu/" />
   </url>
+  <url>
+    <loc>https://counter-app.eu/features/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://counter-app.eu/features/" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://counter-app.eu/es/funciones/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://counter-app.eu/features/" />
+  </url>
+  <url>
+    <loc>https://counter-app.eu/es/funciones/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://counter-app.eu/features/" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://counter-app.eu/es/funciones/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://counter-app.eu/features/" />
+  </url>
+  <url>
+    <loc>https://counter-app.eu/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://counter-app.eu/faq/" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://counter-app.eu/es/preguntas-frecuentes/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://counter-app.eu/faq/" />
+  </url>
+  <url>
+    <loc>https://counter-app.eu/es/preguntas-frecuentes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://counter-app.eu/faq/" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://counter-app.eu/es/preguntas-frecuentes/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://counter-app.eu/faq/" />
+  </url>
+  <url>
+    <loc>https://counter-app.eu/privacy-policy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://counter-app.eu/privacy-policy/" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://counter-app.eu/es/politica-de-privacidad/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://counter-app.eu/privacy-policy/" />
+  </url>
+  <url>
+    <loc>https://counter-app.eu/es/politica-de-privacidad/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://counter-app.eu/privacy-policy/" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://counter-app.eu/es/politica-de-privacidad/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://counter-app.eu/privacy-policy/" />
+  </url>
+  <url>
+    <loc>https://counter-app.eu/terms-of-service/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://counter-app.eu/terms-of-service/" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://counter-app.eu/es/terminos-de-uso/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://counter-app.eu/terms-of-service/" />
+  </url>
+  <url>
+    <loc>https://counter-app.eu/es/terminos-de-uso/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://counter-app.eu/terms-of-service/" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://counter-app.eu/es/terminos-de-uso/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://counter-app.eu/terms-of-service/" />
+  </url>
 </urlset>
