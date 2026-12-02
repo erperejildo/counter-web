@@ -20,6 +20,8 @@
       <HomeLanding v-if="pageKey === 'home'" :locale="locale" />
       <FeaturesPage v-else-if="pageKey === 'features'" :locale="locale" />
       <FaqPage v-else-if="pageKey === 'faq'" :locale="locale" />
+      <LegalPage v-else-if="pageKey === 'privacy'" :locale="locale" kind="privacy" />
+      <LegalPage v-else-if="pageKey === 'terms'" :locale="locale" kind="terms" />
     </main>
 
     <SiteFooter
@@ -49,6 +51,7 @@ import SiteFooter, { type FooterLink } from '@/components/layout/SiteFooter.vue'
 import HomeLanding from '@/components/sections/HomeLanding.vue'
 import FeaturesPage from '@/components/sections/FeaturesPage.vue'
 import FaqPage from '@/components/sections/FaqPage.vue'
+import LegalPage from '@/components/sections/LegalPage.vue'
 import { PAGE_URLS, switchLanguage } from '@/composables/useLocale'
 import { APP_LINKS, SITE_CONTENT } from '@/content/site'
 import type { PageKey, SiteLocale } from '@/types/site'
