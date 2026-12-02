@@ -7,7 +7,16 @@ const __dirname = fileURLToPath(new URL('.', import.meta.url))
 
 export const PAGE_ROUTES = [
   { key: 'home', locale: 'en', htmlPath: 'index.html', urlPath: '/' },
+  { key: 'features', locale: 'en', htmlPath: 'features/index.html', urlPath: '/features/' },
+  { key: 'faq', locale: 'en', htmlPath: 'faq/index.html', urlPath: '/faq/' },
   { key: 'home', locale: 'es', htmlPath: 'es/index.html', urlPath: '/es/' },
+  { key: 'features', locale: 'es', htmlPath: 'es/funciones/index.html', urlPath: '/es/funciones/' },
+  {
+    key: 'faq',
+    locale: 'es',
+    htmlPath: 'es/preguntas-frecuentes/index.html',
+    urlPath: '/es/preguntas-frecuentes/',
+  },
 ] as const
 
 export default defineConfig({
