@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/jpeg" href="/icon.jpeg" />
     <title>Counter | App Contador de Clics Gratis con Widgets</title>
     <meta
       name="description"
@@ -12,6 +13,81 @@
     <link rel="alternate" hreflang="en" href="https://counter-app.eu/" />
     <link rel="alternate" hreflang="es-ES" href="https://counter-app.eu/es/" />
     <link rel="alternate" hreflang="x-default" href="https://counter-app.eu/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:url" content="https://counter-app.eu/es/" />
+    <meta property="og:title" content="Counter | App Contador de Clics Gratis con Widgets" />
+    <meta
+      property="og:description"
+      content="Lleva la cuenta de hábitos, entrenamientos, inventario y aforos con Counter. App contador 100% gratis, sin anuncios y con widgets en iOS y Android."
+    />
+    <meta property="og:image" content="https://counter-app.eu/og-image.png" />
+    <meta property="og:image:alt" content="Counter para iOS y Android por Axis Lab" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Counter | App Contador de Clics Gratis con Widgets" />
+    <meta
+      name="twitter:description"
+      content="App contador 100% gratis y sin anuncios con widgets interactivos para iOS y Android."
+    />
+    <meta name="twitter:image" content="https://counter-app.eu/og-image.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Counter",
+        "operatingSystem": "iOS, Android",
+        "applicationCategory": "UtilitiesApplication",
+        "inLanguage": "es-ES",
+        "url": "https://counter-app.eu/es/",
+        "image": "https://counter-app.eu/og-image.png",
+        "author": {
+          "@type": "Organization",
+          "name": "Axis Lab"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR"
+        }
+      }
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Counter es gratis de verdad y sin publicidad?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. Counter es 100% gratuito, sin banners, sin anuncios a pantalla completa y sin suscripciones."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Hace falta registrarse para usar la app?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Todos los contadores locales funcionan sin conexión y sin cuenta. Solo inicias sesión si quieres compartir un contador."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Se puede contar desde el widget de la pantalla de inicio?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. Tanto en Android como en iOS puedes colocar widgets interactivos con botones + y -."
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="app" data-page="home" data-locale="es"><!--ssr-outlet--></div>

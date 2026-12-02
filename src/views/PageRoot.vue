@@ -1,63 +1,39 @@
 <template>
   <div class="site-shell">
     <a class="skip-link" href="#main-content">
-      {{ locale === 'es' ? 'Ir al contenido principal' : 'Skip to main content' }}
+      {{ content.meta.skipLink }}
     </a>
 
     <SiteHeader
       :locale="locale"
       :current-page="pageKey"
-      :home-url="locale === 'es' ? '/es/' : '/'"
-      :nav-label="locale === 'es' ? 'Navegación principal' : 'Main navigation'"
-      :language-label="locale === 'es' ? 'Idioma' : 'Language'"
-      :open-menu-label="locale === 'es' ? 'Abrir menú' : 'Open menu'"
-      :close-menu-label="locale === 'es' ? 'Cerrar menú' : 'Close menu'"
+      :home-url="PAGE_URLS.home[locale]"
+      :nav-label="content.meta.navLabel"
+      :language-label="content.meta.languageLabel"
+      :open-menu-label="content.meta.openMenu"
+      :close-menu-label="content.meta.closeMenu"
       :nav-items="navItems"
       @change-locale="handleChangeLocale"
     />
 
-    <main id="main-content" class="container page-main">
-      <h1>
-        {{
-          locale === 'es'
-            ? 'Counter: App Contador de Clics Gratis con Widgets'
-            : 'Counter: Free Tally & Click Counter App with Widgets'
-        }}
-      </h1>
-      <p>
-        {{
-          locale === 'es'
-            ? 'Lleva la cuenta de tus hábitos, entrenamientos, inventario y aforo sin anuncios, sin suscripciones y con widgets interactivos en tu pantalla de inicio.'
-            : 'Track habits, workout reps, inventory, and event attendance with zero ads, zero subscriptions, and interactive home screen widgets on iOS and Android.'
-        }}
-      </p>
-      <StoreButtons
-        play-store-url="https://play.google.com/store/apps/details?id=com.axislabs.counter"
-        app-store-url="https://apps.apple.com/app/id6819355505"
-        :group-label="locale === 'es' ? 'Descargar Counter' : 'Download Counter'"
-        :android-label="locale === 'es' ? 'Disponible en Google Play' : 'Get it on Google Play'"
-        :ios-label="locale === 'es' ? 'Descárgalo en el App Store' : 'Download on the App Store'"
-      />
+    <main id="main-content">
+      <HomeLanding v-if="pageKey === 'home'" :locale="locale" />
     </main>
 
     <SiteFooter
       :locale="locale"
-      :home-url="locale === 'es' ? '/es/' : '/'"
-      :summary="
-        locale === 'es'
-          ? 'Contador digital de clics y hábitos sin anuncios para iOS y Android.'
-          : '100% free, ad-free tally counter and habit tracker for iOS and Android.'
-      "
-      :product-heading="locale === 'es' ? 'Producto' : 'Product'"
+      :home-url="PAGE_URLS.home[locale]"
+      :summary="content.footer.summary"
+      :product-heading="content.footer.productHeading"
       :product-links="navItems"
-      :legal-heading="locale === 'es' ? 'Legal' : 'Legal'"
+      :legal-heading="content.footer.legalHeading"
       :legal-links="legalLinks"
-      :support-heading="locale === 'es' ? 'Soporte' : 'Support'"
-      support-email="drodriguez.apps@gmail.com"
-      buy-me-a-coffee-url="https://buymeacoffee.com/drodriguezz"
-      :buy-me-a-coffee-label="locale === 'es' ? 'Invítame a un café' : 'Buy Me a Coffee'"
-      :language-label="locale === 'es' ? 'Idioma' : 'Language'"
-      :rights-text="locale === 'es' ? 'Todos los derechos reservados.' : 'All rights reserved.'"
+      :support-heading="content.footer.supportHeading"
+      :support-email="APP_LINKS.supportEmail"
+      :buy-me-a-coffee-url="APP_LINKS.buyMeACoffeeUrl"
+      :buy-me-a-coffee-label="content.footer.buyMeACoffeeLabel"
+      :language-label="content.meta.languageLabel"
+      :rights-text="content.footer.rightsText"
       @change-locale="handleChangeLocale"
     />
   </div>
@@ -68,7 +44,9 @@ import { computed } from 'vue'
 import '@/styles/base.scss'
 import SiteHeader, { type NavItem } from '@/components/layout/SiteHeader.vue'
 import SiteFooter, { type FooterLink } from '@/components/layout/SiteFooter.vue'
-import StoreButtons from '@/components/shared/StoreButtons.vue'
+import HomeLanding from '@/components/sections/HomeLanding.vue'
+import { PAGE_URLS, switchLanguage } from '@/composables/useLocale'
+import { APP_LINKS, SITE_CONTENT } from '@/content/site'
 import type { PageKey, SiteLocale } from '@/types/site'
 
 const props = defineProps<{
@@ -76,27 +54,20 @@ const props = defineProps<{
   locale: SiteLocale
 }>()
 
-const navItems = computed<NavItem[]>(() =>
-  props.locale === 'es'
-    ? [{ key: 'home', label: 'Inicio', href: '/es/' }]
-    : [{ key: 'home', label: 'Home', href: '/' }],
-)
+const content = computed(() => SITE_CONTENT[props.locale])
 
-const legalLinks = computed<FooterLink[]>(() =>
-  props.locale === 'es' ? [{ label: 'Inicio', href: '/es/' }] : [{ label: 'Home', href: '/' }],
-)
+const navItems = computed<NavItem[]>(() => [
+  { key: 'home', label: content.value.nav.home, href: PAGE_URLS.home[props.locale] },
+  { key: 'features', label: content.value.nav.features, href: PAGE_URLS.features[props.locale] },
+  { key: 'faq', label: content.value.nav.faq, href: PAGE_URLS.faq[props.locale] },
+])
+
+const legalLinks = computed<FooterLink[]>(() => [
+  { label: content.value.nav.privacy, href: PAGE_URLS.privacy[props.locale] },
+  { label: content.value.nav.terms, href: PAGE_URLS.terms[props.locale] },
+])
 
 function handleChangeLocale(nextLocale: SiteLocale) {
-  if (typeof window !== 'undefined') {
-    window.location.assign(nextLocale === 'es' ? '/es/' : '/')
-  }
+  switchLanguage(props.pageKey, nextLocale)
 }
 </script>
-
-<style scoped lang="scss">
-.page-main {
-  display: grid;
-  gap: var(--space-l);
-  padding-block: var(--section-space);
-}
-</style>
