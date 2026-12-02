@@ -36,6 +36,12 @@ export interface PlaceholderSpec {
   suggestedFile: string
 }
 
+export interface LifestyleImage {
+  key: 'fitness' | 'event' | 'inventory'
+  alt: string
+  caption: string
+}
+
 export interface LegalSection {
   heading: string
   paragraphs: string[]
@@ -84,7 +90,7 @@ export interface SiteContent {
     lifestyleEyebrow: string
     lifestyleTitle: string
     lifestyleIntro: string
-    lifestylePlaceholders: PlaceholderSpec[]
+    lifestyleImages: LifestyleImage[]
     stepsEyebrow: string
     stepsTitle: string
     steps: StepItem[]
@@ -238,27 +244,21 @@ export const SITE_CONTENT: Record<SiteLocale, SiteContent> = {
       lifestyleEyebrow: 'Made for real life',
       lifestyleTitle: 'From gym sets to venue headcounts',
       lifestyleIntro: 'See how Counter fits into daily routines, events, and team workflows.',
-      lifestylePlaceholders: [
+      lifestyleImages: [
         {
-          width: 800,
-          height: 600,
-          description:
-            'Lifestyle photo: Athlete or gym-goer resting between sets, tapping a Counter home screen widget on their phone.',
-          suggestedFile: 'src/assets/lifestyle-fitness.webp',
+          key: 'fitness',
+          alt: 'Person resting between gym sets while tracking reps on Counter',
+          caption: 'Track gym sets, reps, and daily habits',
         },
         {
-          width: 800,
-          height: 600,
-          description:
-            'Lifestyle photo: Event coordinator or staff member at a venue entrance counting attendance with one hand using Counter.',
-          suggestedFile: 'src/assets/lifestyle-event.webp',
+          key: 'event',
+          alt: 'Event staff member counting venue attendance with Counter',
+          caption: 'Count venue capacity and event attendance',
         },
         {
-          width: 800,
-          height: 600,
-          description:
-            'Lifestyle photo: Small shop or warehouse worker checking stock shelves with a shared Counter tally on mobile.',
-          suggestedFile: 'src/assets/lifestyle-inventory.webp',
+          key: 'inventory',
+          alt: 'Warehouse or store worker checking stock inventory with Counter',
+          caption: 'Run quick stock and warehouse tallies',
         },
       ],
       stepsEyebrow: 'How it works',
@@ -337,22 +337,6 @@ export const SITE_CONTENT: Record<SiteLocale, SiteContent> = {
             description:
               'App screenshot: Phone home screen displaying two interactive Counter widgets side by side (e.g. Water Glasses and Gym Sets).',
             suggestedFile: 'src/assets/screenshot-widgets.webp',
-          },
-        },
-        {
-          title: 'Pocket Mode, Sound & Classic Clicker Feel',
-          description: 'Count eyes-free in your pocket or enjoy tactile visual and audio feedback.',
-          bullets: [
-            'Physical volume-button counting for discreet or eyes-free tallies',
-            'Low-latency click sound effects with per-counter mute option',
-            'Choice between Modern Clean Cards and Classic Mechanical Tally Clicker',
-          ],
-          placeholder: {
-            width: 900,
-            height: 640,
-            description:
-              'App screenshot: Counter detail screen showing Classic Mechanical rolling digit drums, volume-button mode toggle, and tap history.',
-            suggestedFile: 'src/assets/screenshot-detail.webp',
           },
         },
         {
@@ -635,27 +619,21 @@ export const SITE_CONTENT: Record<SiteLocale, SiteContent> = {
       lifestyleEyebrow: 'En tu día a día',
       lifestyleTitle: 'Del gimnasio al control de aforo o almacén',
       lifestyleIntro: 'Así encaja Counter en rutinas diarias, eventos y trabajo en equipo.',
-      lifestylePlaceholders: [
+      lifestyleImages: [
         {
-          width: 800,
-          height: 600,
-          description:
-            'Foto de uso real: persona entrenando en el gimnasio entre series, tocando el widget de Counter en su móvil.',
-          suggestedFile: 'src/assets/lifestyle-fitness.webp',
+          key: 'fitness',
+          alt: 'Persona descansando entre series en el gimnasio usando Counter',
+          caption: 'Registra series, repeticiones y hábitos diarios',
         },
         {
-          width: 800,
-          height: 600,
-          description:
-            'Foto de uso real: coordinador o personal de acceso en la entrada de un evento contando asistentes con una mano usando Counter.',
-          suggestedFile: 'src/assets/lifestyle-event.webp',
+          key: 'event',
+          alt: 'Personal de eventos contando asistentes en la entrada con Counter',
+          caption: 'Controla el aforo y la asistencia en eventos',
         },
         {
-          width: 800,
-          height: 600,
-          description:
-            'Foto de uso real: persona revisando existencias en estanterías de una tienda o almacén con un contador compartido.',
-          suggestedFile: 'src/assets/lifestyle-inventory.webp',
+          key: 'inventory',
+          alt: 'Persona revisando existencias de inventario en almacén con Counter',
+          caption: 'Haz recuentos rápidos de stock y almacén',
         },
       ],
       stepsEyebrow: 'Cómo funciona',
@@ -735,23 +713,6 @@ export const SITE_CONTENT: Record<SiteLocale, SiteContent> = {
             description:
               'Captura de la app: pantalla de inicio del móvil con dos widgets interactivos de Counter juntos (por ejemplo, Vasos de agua y Series).',
             suggestedFile: 'src/assets/screenshot-widgets-es.webp',
-          },
-        },
-        {
-          title: 'Modo bolsillo, sonido y estilo clásico mecánico',
-          description:
-            'Cuenta sin mirar la pantalla o disfruta de una respuesta visual y sonora cuidada.',
-          bullets: [
-            'Conteo con botones físicos de volumen para usar sin mirar',
-            'Sonido de clic de baja latencia con opción de silencio por contador',
-            'Elige entre tarjeta moderna limpia o contador mecánico clásico',
-          ],
-          placeholder: {
-            width: 900,
-            height: 640,
-            description:
-              'Captura de la app: vista detalle del contador mostrando el diseño mecánico clásico, el interruptor de botones de volumen y el historial.',
-            suggestedFile: 'src/assets/screenshot-detail-es.webp',
           },
         },
         {
