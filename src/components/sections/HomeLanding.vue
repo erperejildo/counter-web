@@ -4,6 +4,18 @@
     <section class="hero">
       <div class="container hero__grid">
         <div class="hero__copy">
+          <img
+            class="hero__banner"
+            :src="headerBanner"
+            :alt="
+              locale === 'es'
+                ? 'Cabecera gráfica de Counter con icono azul cielo'
+                : 'Counter app sky-blue graphic header'
+            "
+            width="512"
+            height="250"
+            fetchpriority="high"
+          />
           <p class="hero__eyebrow">{{ content.home.eyebrow }}</p>
           <h1 class="hero__title">{{ content.home.h1 }}</h1>
           <p class="hero__subtitle">{{ content.home.subtitle }}</p>
@@ -28,18 +40,6 @@
 
         <div class="hero__visual">
           <div class="hero__phone-frame">
-            <img
-              class="hero__banner"
-              :src="headerBanner"
-              :alt="
-                locale === 'es'
-                  ? 'Cabecera gráfica de Counter con icono azul cielo'
-                  : 'Counter app sky-blue graphic header'
-              "
-              width="512"
-              height="250"
-              fetchpriority="high"
-            />
             <ImagePlaceholder
               :width="content.home.heroPlaceholder.width"
               :height="content.home.heroPlaceholder.height"
@@ -86,14 +86,22 @@
         </div>
 
         <div class="lifestyle-grid">
-          <ImagePlaceholder
-            v-for="item in content.home.lifestylePlaceholders"
-            :key="item.suggestedFile"
-            :width="item.width"
-            :height="item.height"
-            :description="item.description"
-            :suggested-file="item.suggestedFile"
-          />
+          <figure
+            v-for="item in content.home.lifestyleImages"
+            :key="item.key"
+            class="lifestyle-card"
+          >
+            <img
+              class="lifestyle-card__img"
+              :src="lifestyleSrcMap[item.key]"
+              :alt="item.alt"
+              width="700"
+              height="391"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption class="lifestyle-card__caption">{{ item.caption }}</figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -195,6 +203,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import headerBanner from '@/assets/header.png'
+import lifestyleEvent from '@/assets/lifestyle-event.jpg'
+import lifestyleFitness from '@/assets/lifestyle-fitness.jpg'
+import lifestyleInventory from '@/assets/lifestyle-inventory.jpg'
 import AccordionItem from '@/components/shared/AccordionItem.vue'
 import ImagePlaceholder from '@/components/shared/ImagePlaceholder.vue'
 import StoreButtons from '@/components/shared/StoreButtons.vue'
@@ -207,6 +218,11 @@ const props = defineProps<{
 }>()
 
 const content = computed(() => SITE_CONTENT[props.locale])
+const lifestyleSrcMap = {
+  fitness: lifestyleFitness,
+  event: lifestyleEvent,
+  inventory: lifestyleInventory,
+} as const
 const videoId = computed(() =>
   props.locale === 'es' ? APP_LINKS.youtubeEsId : APP_LINKS.youtubeEnId,
 )
@@ -311,9 +327,11 @@ const faqUrl = computed(() => PAGE_URLS.faq[props.locale])
 }
 
 .hero__banner {
-  inline-size: 100%;
+  inline-size: min(100%, 20rem);
   block-size: auto;
+  margin-block-end: var(--space-m);
   border-radius: var(--radius-m);
+  box-shadow: var(--shadow-card);
   object-fit: cover;
 }
 
@@ -438,6 +456,29 @@ const faqUrl = computed(() => PAGE_URLS.faq[props.locale])
   @media (min-width: 48rem) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
+
+.lifestyle-card {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-l);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+}
+
+.lifestyle-card__img {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 700 / 391;
+  object-fit: cover;
+}
+
+.lifestyle-card__caption {
+  padding: var(--space-s) var(--space-m);
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--color-ink);
 }
 
 .steps-grid {
