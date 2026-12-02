@@ -31,10 +31,10 @@
 - Navigation uses standard `<a href="...">` links; Vue hydrates interactive controls (`createSSRApp`) on each page.
 - **Localized Page Map**:
   - Home: `/` (`en`) | `/es/` (`es-ES`)
-  - Features & Use Cases: `/features/` (`en`) | `/es/funciones/` (`es-ES`) _(planned in PR 5)_
-  - FAQ & Guide: `/faq/` (`en`) | `/es/preguntas-frecuentes/` (`es-ES`) _(planned in PR 5)_
-  - Privacy Policy: `/privacy-policy/` (`en`) | `/es/politica-de-privacidad/` (`es-ES`) _(planned in PR 6)_
-  - Terms of Service: `/terms-of-service/` (`en`) | `/es/terminos-de-uso/` (`es-ES`) _(planned in PR 6)_
+  - Features & Use Cases: `/features/` (`en`) | `/es/funciones/` (`es-ES`)
+  - FAQ & Guide: `/faq/` (`en`) | `/es/preguntas-frecuentes/` (`es-ES`)
+  - Privacy Policy: `/privacy-policy/` (`en`) | `/es/politica-de-privacidad/` (`es-ES`)
+  - Terms of Service: `/terms-of-service/` (`en`) | `/es/terminos-de-uso/` (`es-ES`)
 
 ## Project Structure
 
@@ -42,15 +42,27 @@
 .
 ├── .github/workflows/       # CI (PRs & main) and GitHub Pages CD (on main)
 ├── index.html               # English home entry
+├── features/index.html      # English features entry
+├── faq/index.html           # English FAQ entry
+├── privacy-policy/          # English privacy policy entry
+├── terms-of-service/        # English terms of service entry
 ├── es/                      # Spanish (es-ES) MPA HTML entries
-├── public/                  # Static files: CNAME, robots.txt, sitemap.xml, llms.txt, fonts/
+├── public/                  # Static files: CNAME, robots.txt, sitemap.xml, llms.txt, fonts/, og-image.png
 ├── scripts/
 │   ├── prerender.mjs        # Build-time Vue SSR pre-renderer for all MPA HTML files
 │   └── verify_seo_build.mjs # Post-build HTML, hreflang, canonical, and landmark validator
 └── src/
     ├── __tests__/           # Vitest unit & component tests
+    ├── assets/              # App icon, header banner, store_android.avif, store_ios.avif
+    ├── components/
+    │   ├── layout/          # SiteHeader, SiteFooter, LanguageSwitcher
+    │   ├── sections/        # HomeLanding, FeaturesPage, FaqPage, LegalPage
+    │   └── shared/          # StoreButtons, ImagePlaceholder, AccordionItem
+    ├── composables/         # useLocale (browser detection + URL switching)
+    ├── content/             # Typed EN and es-ES marketing copy, FAQ, and legal texts
+    ├── styles/              # tokens.scss (from theme.dart), base.scss, _mixins.scss
     ├── types/               # Shared TypeScript interfaces
-    ├── views/               # Page root components
+    ├── views/               # PageRoot
     ├── entry-server.ts      # SSR render helper
     └── main.ts              # Client hydration entry
 ```
