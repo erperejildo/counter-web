@@ -1,0 +1,20 @@
+@mixin container($max-width: var(--container-width)) {
+  inline-size: min(100% - 2rem, #{$max-width});
+  margin-inline: auto;
+
+  @media (min-width: 48rem) {
+    inline-size: min(100% - 3rem, #{$max-width});
+  }
+}
+
+@mixin focus-ring {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 3px;
+}
+
+@mixin card-surface {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-card);
+}
