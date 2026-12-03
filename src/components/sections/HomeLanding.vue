@@ -40,11 +40,13 @@
 
         <div class="hero__visual">
           <div class="hero__phone-frame">
-            <ImagePlaceholder
-              :width="content.home.heroPlaceholder.width"
-              :height="content.home.heroPlaceholder.height"
-              :description="content.home.heroPlaceholder.description"
-              :suggested-file="content.home.heroPlaceholder.suggestedFile"
+            <img
+              class="hero__screenshot"
+              :src="screenshotHome"
+              :alt="content.home.heroImageAlt"
+              width="1206"
+              height="2622"
+              fetchpriority="high"
             />
           </div>
         </div>
@@ -206,8 +208,8 @@ import headerBanner from '@/assets/header.png'
 import lifestyleEvent from '@/assets/lifestyle-event.jpg'
 import lifestyleFitness from '@/assets/lifestyle-fitness.jpg'
 import lifestyleInventory from '@/assets/lifestyle-inventory.jpg'
+import screenshotHome from '@/assets/screenshot-home.png'
 import AccordionItem from '@/components/shared/AccordionItem.vue'
-import ImagePlaceholder from '@/components/shared/ImagePlaceholder.vue'
 import StoreButtons from '@/components/shared/StoreButtons.vue'
 import { PAGE_URLS } from '@/composables/useLocale'
 import { APP_LINKS, SITE_CONTENT } from '@/content/site'
@@ -327,12 +329,18 @@ const faqUrl = computed(() => PAGE_URLS.faq[props.locale])
 }
 
 .hero__banner {
-  inline-size: min(100%, 20rem);
+  inline-size: min(100%, 34rem);
   block-size: auto;
   margin-block-end: var(--space-m);
-  border-radius: var(--radius-m);
+  border-radius: var(--radius-l);
   box-shadow: var(--shadow-card);
   object-fit: cover;
+}
+
+.hero__screenshot {
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: var(--radius-l);
 }
 
 .section {

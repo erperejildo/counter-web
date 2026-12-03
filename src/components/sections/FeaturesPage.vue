@@ -23,12 +23,17 @@
           </ul>
         </div>
         <div class="feature-row__media">
-          <ImagePlaceholder
-            :width="group.placeholder.width"
-            :height="group.placeholder.height"
-            :description="group.placeholder.description"
-            :suggested-file="group.placeholder.suggestedFile"
-          />
+          <div class="feature-row__phone-frame">
+            <img
+              class="feature-row__img"
+              :src="screenshotMap[group.imageKey]"
+              :alt="group.imageAlt"
+              width="1206"
+              height="2622"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
         </div>
       </div>
     </section>
@@ -73,7 +78,9 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import ImagePlaceholder from '@/components/shared/ImagePlaceholder.vue'
+import screenshotHistory from '@/assets/screenshot-history.png'
+import screenshotShare from '@/assets/screenshot-share.png'
+import screenshotWidgets from '@/assets/screenshot-widgets.png'
 import StoreButtons from '@/components/shared/StoreButtons.vue'
 import { APP_LINKS, SITE_CONTENT } from '@/content/site'
 import type { SiteLocale } from '@/types/site'
@@ -83,6 +90,11 @@ const props = defineProps<{
 }>()
 
 const content = computed(() => SITE_CONTENT[props.locale])
+const screenshotMap = {
+  widgets: screenshotWidgets,
+  history: screenshotHistory,
+  share: screenshotShare,
+} as const
 </script>
 
 <style scoped lang="scss">
@@ -155,6 +167,22 @@ const content = computed(() => SITE_CONTENT[props.locale])
   gap: var(--space-2xs);
   color: var(--color-ink);
   font-weight: 500;
+}
+
+.feature-row__phone-frame {
+  inline-size: min(100%, 19rem);
+  margin-inline: auto;
+  padding: var(--space-xs);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  box-shadow: var(--shadow-panel);
+}
+
+.feature-row__img {
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: var(--radius-l);
 }
 
 .use-cases__title {
