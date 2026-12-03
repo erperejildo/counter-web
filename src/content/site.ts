@@ -80,7 +80,7 @@ export interface SiteContent {
     eyebrow: string
     h1: string
     subtitle: string
-    heroPlaceholder: PlaceholderSpec
+    heroImageAlt: string
     trustItems: string[]
     featuresEyebrow: string
     featuresTitle: string
@@ -113,7 +113,8 @@ export interface SiteContent {
       title: string
       description: string
       bullets: string[]
-      placeholder: PlaceholderSpec
+      imageKey: 'widgets' | 'history' | 'share'
+      imageAlt: string
     }[]
     useCasesTitle: string
     useCases: { title: string; detail: string }[]
@@ -179,13 +180,8 @@ export const SITE_CONTENT: Record<SiteLocale, SiteContent> = {
       h1: 'Count anything in one tap — right from your home screen.',
       subtitle:
         'Counter is a clean, distraction-free tally counter app for workouts, daily habits, inventory, and event attendance. No banners, no paywalls, and no account required.',
-      heroPlaceholder: {
-        width: 1080,
-        height: 1920,
-        description:
-          'App screenshot: Counter home screen showing multiple color-coded counters with large + / - buttons, goal progress, and folder grouping.',
-        suggestedFile: 'src/assets/screenshot-home.webp',
-      },
+      heroImageAlt:
+        'Counter app home screen showing multiple color-coded counters with large plus and minus buttons, goal progress, and folder grouping.',
       trustItems: [
         '100% free & ad-free',
         'Interactive iOS & Android widgets',
@@ -331,13 +327,9 @@ export const SITE_CONTENT: Record<SiteLocale, SiteContent> = {
             'Supports multiple independent widgets for different counters',
             'Respects your counter’s step sizes, negative limits, and goals',
           ],
-          placeholder: {
-            width: 900,
-            height: 640,
-            description:
-              'App screenshot: Phone home screen displaying two interactive Counter widgets side by side (e.g. Water Glasses and Gym Sets).',
-            suggestedFile: 'src/assets/screenshot-widgets.webp',
-          },
+          imageKey: 'widgets',
+          imageAlt:
+            'Phone home screen displaying interactive Counter widgets with plus and minus buttons.',
         },
         {
           title: 'Folders, Goals & Timestamped Audit Log',
@@ -348,13 +340,9 @@ export const SITE_CONTENT: Record<SiteLocale, SiteContent> = {
             'Goal counters that automatically log milestones and reset to start',
             'Timestamped tap history showing when every change occurred',
           ],
-          placeholder: {
-            width: 900,
-            height: 640,
-            description:
-              'App screenshot: Folder view and timestamped audit log modal showing recent +1 / -1 entries.',
-            suggestedFile: 'src/assets/screenshot-history.webp',
-          },
+          imageKey: 'history',
+          imageAlt:
+            'Counter folder view and timestamped audit log showing recent increment and decrement entries.',
         },
         {
           title: 'Real-Time Shared Counters',
@@ -365,13 +353,9 @@ export const SITE_CONTENT: Record<SiteLocale, SiteContent> = {
             'Up to 5 concurrent members per shared counter',
             '2-second debounced sync with conflict-safe atomic updates',
           ],
-          placeholder: {
-            width: 900,
-            height: 640,
-            description:
-              'App screenshot: Share Counter dialog displaying the 8-character invite code, copy link button, and connected members list.',
-            suggestedFile: 'src/assets/screenshot-share.webp',
-          },
+          imageKey: 'share',
+          imageAlt:
+            'Share Counter dialog displaying the 8-character invite code, copy link button, and connected members.',
         },
       ],
       useCasesTitle: 'Who uses Counter every day?',
@@ -554,13 +538,8 @@ export const SITE_CONTENT: Record<SiteLocale, SiteContent> = {
       h1: 'Cuenta cualquier cosa en un toque, directo desde tu pantalla de inicio.',
       subtitle:
         'Counter es una app contador digital limpia y sin distracciones para entrenamientos, hábitos diarios, inventario y control de aforo. Sin banners, sin suscripciones y sin registro obligatorio.',
-      heroPlaceholder: {
-        width: 1080,
-        height: 1920,
-        description:
-          'Captura de la app: pantalla principal de Counter mostrando varios contadores de colores con botones grandes de + y −, metas y carpetas.',
-        suggestedFile: 'src/assets/screenshot-home-es.webp',
-      },
+      heroImageAlt:
+        'Pantalla principal de Counter mostrando varios contadores de colores con botones grandes de más y menos, metas y carpetas.',
       trustItems: [
         '100% gratis y sin anuncios',
         'Widgets interactivos en iOS y Android',
@@ -707,13 +686,9 @@ export const SITE_CONTENT: Record<SiteLocale, SiteContent> = {
             'Múltiples widgets independientes para distintos contadores',
             'Respeta tus saltos personalizados, límites negativos y metas',
           ],
-          placeholder: {
-            width: 900,
-            height: 640,
-            description:
-              'Captura de la app: pantalla de inicio del móvil con dos widgets interactivos de Counter juntos (por ejemplo, Vasos de agua y Series).',
-            suggestedFile: 'src/assets/screenshot-widgets-es.webp',
-          },
+          imageKey: 'widgets',
+          imageAlt:
+            'Pantalla de inicio del móvil con widgets interactivos de Counter con botones de más y menos.',
         },
         {
           title: 'Carpetas, metas e historial con fecha y hora',
@@ -724,13 +699,9 @@ export const SITE_CONTENT: Record<SiteLocale, SiteContent> = {
             'Contador de metas que registra cada objetivo cumplido y reinicia',
             'Historial cronológico con la hora exacta de cada toque',
           ],
-          placeholder: {
-            width: 900,
-            height: 640,
-            description:
-              'Captura de la app: vista por carpetas e historial cronológico mostrando registros recientes de +1 y −1.',
-            suggestedFile: 'src/assets/screenshot-history-es.webp',
-          },
+          imageKey: 'history',
+          imageAlt:
+            'Vista por carpetas e historial cronológico de Counter mostrando registros recientes.',
         },
         {
           title: 'Contadores compartidos en tiempo real',
@@ -741,13 +712,9 @@ export const SITE_CONTENT: Record<SiteLocale, SiteContent> = {
             'Hasta 5 participantes simultáneos por contador compartido',
             'Sincronización segura con actualizaciones atómicas sin conflictos',
           ],
-          placeholder: {
-            width: 900,
-            height: 640,
-            description:
-              'Captura de la app: diálogo de compartir contador con código de 8 caracteres, botón de copiar enlace y lista de participantes.',
-            suggestedFile: 'src/assets/screenshot-share-es.webp',
-          },
+          imageKey: 'share',
+          imageAlt:
+            'Diálogo de compartir contador de Counter con código de 8 caracteres y lista de participantes.',
         },
       ],
       useCasesTitle: '¿Para qué se usa Counter cada día?',
