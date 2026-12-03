@@ -318,8 +318,10 @@ const faqUrl = computed(() => PAGE_URLS.faq[props.locale])
 }
 
 .hero__phone-frame {
+  display: grid;
+  gap: var(--space-s);
   inline-size: min(100%, 21rem);
-  padding: var(--space-xs);
+  padding: var(--space-s);
   border-radius: var(--radius-xl);
   background: var(--color-surface);
   border: 1px solid var(--color-border-strong);
